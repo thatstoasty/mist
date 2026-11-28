@@ -10,6 +10,8 @@
 ![Build Status](https://github.com/thatstoasty/mist/actions/workflows/build.yml/badge.svg)
 ![Test Status](https://github.com/thatstoasty/mist/actions/workflows/test.yml/badge.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Used by](https://mojourney.dev/badge/thatstoasty/mist/used-by.svg)](https://mojourney.dev/repos/thatstoasty/mist#used-by)
+[![Mojo version](https://mojourney.dev/badge/thatstoasty/mist/mojo.svg)](https://mojourney.dev/repos/thatstoasty/mist)
 
 ![Example](https://github.com/thatstoasty/mist/blob/main/doc/images/hello_world.png)
 
