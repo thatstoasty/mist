@@ -174,11 +174,12 @@ def test_hex_to_ansi256() raises:
 
 
 def test_ansi256_lab_table_matches_conversion() raises:
+    # The last bits of the conversion depend on the standard library's math functions.
     for index in range(256):
         var lab = Color.rgb(lut[ANSI_HEX_CODES](index)).to_Lab()
-        testing.assert_equal(lut[ANSI256_LAB](index * 3), lab.L)
-        testing.assert_equal(lut[ANSI256_LAB](index * 3 + 1), lab.a)
-        testing.assert_equal(lut[ANSI256_LAB](index * 3 + 2), lab.b)
+        testing.assert_almost_equal(lut[ANSI256_LAB](index * 3), lab.L, atol=1e-12)
+        testing.assert_almost_equal(lut[ANSI256_LAB](index * 3 + 1), lab.a, atol=1e-12)
+        testing.assert_almost_equal(lut[ANSI256_LAB](index * 3 + 2), lab.b, atol=1e-12)
 
 
 def test_hex_to_ansi256_is_near_optimal() raises:

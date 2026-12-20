@@ -4,8 +4,7 @@ from mist.transform.ansi import CARRIAGE_RETURN_CODEPOINT, LF_CODEPOINT, SPACE, 
 from mist.transform.unicode import grapheme_width
 
 
-@explicit_destroy("Call finish() to retrieve the final result and destroy the writer.")
-struct PaddingWriter(Deinitable where False, Movable):
+struct PaddingWriter(not Deinitable else "Call finish() to retrieve the final result and destroy the writer.", Movable):
     """A padding writer that pads content to the given printable cell width.
 
     #### Examples:
@@ -42,7 +41,7 @@ struct PaddingWriter(Deinitable where False, Movable):
         self.line_len = line_len
         self.ansi_writer = ansi.Writer()
 
-    def as_string_slice(self) -> StringSpan[origin_of(self.ansi_writer.forward)]:
+    def as_string_slice(self) -> StringSpan[origin_of(self.ansi_writer.forward)._get_owned_interior["bytes"]]:
         """Returns the padded result so far as a `StringSpan`.
 
         Note that the final line is padded by `finish`, so before that call the

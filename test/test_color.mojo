@@ -22,7 +22,7 @@ def test_color_sequence() raises:
 
 
 def test_no_color_sequence() raises:
-    var color = Color.ascii
+    var color = Color.ascii()
     testing.assert_equal(color.sequence[True](), "")
     testing.assert_equal(color.sequence[False](), "")
 

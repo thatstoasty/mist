@@ -1,4 +1,5 @@
 from std.builtin.globals import global_constant
+from std.os import abort
 
 
 comptime StackArray[T: Copyable & Deinitable, length: Int] = Array[T, length]
@@ -27,11 +28,14 @@ def lut[I: Indexer, //, A: StackArray](i: I) -> A.T:
     return global_constant[A]().unsafe_get(i).copy()
 
 
-def as_codepoint[char: ImmStringSpan[...]]() -> Codepoint:
+def as_codepoint[char: StringSpan[...]]() -> Codepoint:
     comptime assert char.byte_length() > 0 and char.byte_length() < 5, "`char` must be 1-4 bytes."
-    return Codepoint.ord(char)
+    try:
+        return Codepoint(char)
+    except:
+        abort("`char` must be exactly one codepoint.")
 
 
-def as_byte[char: ImmStringSpan[...]]() -> Byte:
+def as_byte[char: StringSpan[...]]() -> Byte:
     comptime assert char.byte_length() == 1, "`char` must be 1 byte."
     return char.as_bytes()[0]

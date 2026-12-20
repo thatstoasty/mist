@@ -121,7 +121,7 @@ def test_truncate_output_is_whole_clusters() raises:
 
         # Every cluster in the output must appear whole in the input.
         for grapheme in truncated.graphemes():
-            testing.assert_true(StringSpan(TEXT).find(grapheme) != -1)
+            testing.assert_true(grapheme in StringSpan(TEXT))
 
 
 def test_crlf_preserved_by_every_transform() raises:

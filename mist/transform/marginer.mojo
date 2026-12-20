@@ -5,8 +5,7 @@ from mist.transform.padder import PaddingWriter
 from mist.transform.unicode import string_width
 
 
-@explicit_destroy("Call finish() to retrieve the final result and destroy the writer.")
-struct MarginWriter(Deinitable where False, Movable):
+struct MarginWriter(not Deinitable else "Call finish() to retrieve the final result and destroy the writer.", Movable):
     """A margin writer that applies a margin to the content.
 
     #### Examples:
