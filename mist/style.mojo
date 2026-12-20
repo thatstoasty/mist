@@ -205,7 +205,7 @@ struct Style(Defaultable, ImplicitlyCopyable, Writable):
         self.profile = copy.profile
         self.styles = copy.styles.copy()
 
-    def add_style(self, style: ImmStringSpan[...]) -> Self:
+    def add_style(self, style: StringSpan[...]) -> Self:
         """Creates a copy of Self with `style` appended to its styles, and returns that.
 
         Args:
@@ -398,7 +398,7 @@ struct Style(Defaultable, ImplicitlyCopyable, Writable):
             A new Style with the background color set.
         """
         match color:
-            case .ascii:
+            case .ascii():
                 return self.copy()
             case _:
                 return self.add_style(color.sequence[is_background=True]())
@@ -425,7 +425,7 @@ struct Style(Defaultable, ImplicitlyCopyable, Writable):
             A new Style with the foreground color set.
         """
         match color:
-            case .ascii:
+            case .ascii():
                 return self.copy()
             case _:
                 return self.add_style(color.sequence[is_background=False]())

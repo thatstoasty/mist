@@ -35,7 +35,7 @@ struct IndentWriter(Movable, Writable):
         self.ansi_writer = ansi.Writer()
         self.skip_indent = False
 
-    def as_string_slice(self) -> StringSpan[origin_of(self.ansi_writer.forward)]:
+    def as_string_slice(self) -> StringSpan[origin_of(self.ansi_writer.forward)._get_owned_interior["bytes"]]:
         """Returns the indented result as a string slice by referencing the content of the internal buffer.
 
         Returns:

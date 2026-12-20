@@ -11,8 +11,9 @@ comptime DEFAULT_BREAKPOINT = "-"
 
 
 @fieldwise_init
-@explicit_destroy("Call finish() to retrieve the final result and destroy the writer.")
-struct WordWrapWriter[keep_newlines: Bool = True](Deinitable where False, Movable):
+struct WordWrapWriter[keep_newlines: Bool = True](
+    not Deinitable else "Call finish() to retrieve the final result and destroy the writer.", Movable
+):
     """A word-wrapping writer that wraps content based on words at the given limit.
 
     Parameters:
@@ -67,7 +68,7 @@ struct WordWrapWriter[keep_newlines: Bool = True](Deinitable where False, Movabl
             line_len: The current line length.
         """
         self.limit = limit
-        self.breakpoint = Codepoint(Byte(ord(breakpoint)))
+        self.breakpoint = Codepoint(breakpoint.as_bytes()[0])
         self.newline = newline
         self.buf = String()
         self.space = String()

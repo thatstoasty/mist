@@ -53,7 +53,7 @@ struct TruncateWriter(Movable, Writable):
         """
         writer.write(self.ansi_writer.forward)
 
-    def as_string_slice(self) -> StringSpan[origin_of(self.ansi_writer.forward)]:
+    def as_string_slice(self) -> StringSpan[origin_of(self.ansi_writer.forward)._get_owned_interior["bytes"]]:
         """Returns the truncated result as a string slice by referencing the content of the internal buffer.
 
         Returns:

@@ -585,7 +585,7 @@ struct Writer(Movable, Writable):
         """
         return self.forward^
 
-    def last_sequence(self) -> StringSpan[origin_of(self.last_seq)]:
+    def last_sequence(self) -> StringSpan[origin_of(self.last_seq)._get_owned_interior["bytes"]]:
         """Returns the last ANSI escape sequence.
 
         Returns:

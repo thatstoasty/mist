@@ -440,10 +440,10 @@ def hex_to_ansi256(color: Color) -> UInt8:
     return UInt8(best)
 
 
-__enum Color(ImplicitlyCopyable, Writable):
+union Color(ImplicitlyCopyable, Writable):
     """`Color` is may be a `NoColor`, `ANSIColor`, `ANSI256Color`, or `RGBColor`."""
 
-    case ascii
+    case ascii()
     case ansi(UInt8)
     case ansi256(UInt8)
     case rgb(UInt32)
@@ -467,7 +467,7 @@ __enum Color(ImplicitlyCopyable, Writable):
         """
         # Internal type is a variant, so these branches exhaustively match all types.
         match self:
-            case .ascii:
+            case .ascii():
                 return ""
             case .ansi(value):
                 return _ansi_sequence[is_background](value)
@@ -496,7 +496,7 @@ __enum Color(ImplicitlyCopyable, Writable):
             The hex string for the color, or an empty string if the color cannot be represented as a hex string.
         """
         match self:
-            case .ascii:
+            case .ascii():
                 return ""
             case .ansi(value):
                 return hex_to_string(lut[ANSI_HEX_CODES](Int(value)), min_width=RGB_HEX_DIGITS)
@@ -516,7 +516,7 @@ __enum Color(ImplicitlyCopyable, Writable):
             The RGB tuple for the color.
         """
         match self:
-            case .ascii:
+            case .ascii():
                 return (0, 0, 0)
             case .ansi(value):
                 return hex_to_rgb(lut[ANSI_HEX_CODES](Int(value)))
@@ -532,7 +532,7 @@ __enum Color(ImplicitlyCopyable, Writable):
             The RGB tuple for the color.
         """
         match self:
-            case .ascii:
+            case .ascii():
                 return RGB(0.0, 0.0, 0.0)
             case .ansi(value):
                 return RGB(hex_to_rgb(lut[ANSI_HEX_CODES](Int(value))))

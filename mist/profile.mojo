@@ -84,7 +84,7 @@ def get_color_profile() -> Profile:
     return Profile.ascii
 
 
-__enum Profile(Defaultable, ImplicitlyCopyable, Writable):
+enum Profile(Defaultable, ImplicitlyCopyable, Writable):
     """The color profile for the terminal."""
 
     case true_color
@@ -149,7 +149,7 @@ __enum Profile(Defaultable, ImplicitlyCopyable, Writable):
         """
         match self:
             case .ascii:
-                return Color.ascii
+                return Color.ascii()
             case .ansi:
                 return Color.ansi(ansi256_to_ansi(color))
             case _:
@@ -166,7 +166,7 @@ __enum Profile(Defaultable, ImplicitlyCopyable, Writable):
         """
         match self:
             case .ascii:
-                return Color.ascii
+                return Color.ascii()
             case .ansi:
                 var ansi256 = hex_to_ansi256(color)
                 return Color.ansi(ansi256_to_ansi(ansi256))
@@ -187,18 +187,18 @@ __enum Profile(Defaultable, ImplicitlyCopyable, Writable):
         """
         match self:
             case Self.ascii:
-                return Color.ascii
+                return Color.ascii()
             case _:
                 pass
 
         match color:
-            case .ascii:
+            case .ascii():
                 return color
-            case .ansi:
+            case .ansi(_):
                 return color
             case .ansi256(value):
                 return self.convert_ansi256(value)
-            case .rgb:
+            case .rgb(_):
                 return self.convert_rgb(color)
 
     def color(self, value: UInt32) -> Color:
@@ -214,7 +214,7 @@ __enum Profile(Defaultable, ImplicitlyCopyable, Writable):
         """
         match self:
             case Self.ascii:
-                return Color.ascii
+                return Color.ascii()
             case _:
                 pass
 

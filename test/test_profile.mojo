@@ -17,9 +17,9 @@ comptime ASCII_STYLE = mist.Style(Profile.ascii)
 def test_ascii_profile_color_conversions() raises:
     comptime profile = Profile.ascii
     # Degrade Hex, ANSI256, and ANSI to ASCII
-    testing.assert_equal(profile.convert(Color.ansi(5)).sequence[False](), Color.ascii.sequence[False]())
-    testing.assert_equal(profile.convert(Color.ansi256(100)).sequence[False](), Color.ascii.sequence[False]())
-    testing.assert_equal(profile.convert(Color.rgb(0xC9A0DC)).sequence[False](), Color.ascii.sequence[False]())
+    testing.assert_equal(profile.convert(Color.ansi(5)).sequence[False](), Color.ascii().sequence[False]())
+    testing.assert_equal(profile.convert(Color.ansi256(100)).sequence[False](), Color.ascii().sequence[False]())
+    testing.assert_equal(profile.convert(Color.rgb(0xC9A0DC)).sequence[False](), Color.ascii().sequence[False]())
 
 
 def test_ansi_profile_color_conversions() raises:
@@ -76,7 +76,7 @@ def test_ansi_profile_color_conversions() raises:
 
 # def test_profile_color() raises:
 #     # ASCII profile returns NoColor for all colors.
-#     testing.assert_equal(Profile.ascii.color(0xC9A0DC).sequence[False](), Color.ascii.sequence[False]())
+#     testing.assert_equal(Profile.ascii.color(0xC9A0DC).sequence[False](), Color.ascii().sequence[False]())
 
 #     # ANSI256 profile will degrade the RGB color to the closest ANSI256 color.
 #     testing.assert_equal(Profile.ansi256.color(0xC9A0DC).to_hex_str(), Color.ansi256(182).to_hex_str())
