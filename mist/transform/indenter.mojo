@@ -5,7 +5,7 @@ from mist.transform import ansi
 
 
 @fieldwise_init
-struct IndentWriter(Movable, Writable):
+struct IndentWriter(Writable):
     """A writer that indents content by a given number of spaces.
 
     #### Examples:

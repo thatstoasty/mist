@@ -5,7 +5,7 @@ from mist.transform import ansi
 
 
 @fieldwise_init
-struct TruncateWriter(Movable, Writable):
+struct TruncateWriter(Writable):
     """A truncating writer that truncates content at the given printable cell width.
 
     #### Examples:

@@ -1,3 +1,4 @@
+from harness import run_suite
 from mist._ansi_colors import ANSI256_LAB, ANSI_HEX_CODES
 from mist._utils import lut
 from mist.profile import Profile
@@ -226,4 +227,4 @@ def test_pale_tints_degrade_to_white() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

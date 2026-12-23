@@ -1,7 +1,6 @@
 """Constants and math helpers shared by the color space conversions."""
 from mist._utils import lut
 from std import math
-from std.os import abort
 from std.utils.numerics import max_finite
 
 

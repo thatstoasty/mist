@@ -1,7 +1,7 @@
 """ANSI escape sequence constants and byte values used by text transforms."""
 from mist._utils import as_byte, as_codepoint
 from mist.style import CSI
-from mist.transform.unicode import _ascii_cell_width, char_width, grapheme_width, string_width
+from mist.transform.unicode import _ascii_cell_width, grapheme_width
 from std import format
 from std.sys.info import simd_width_of
 

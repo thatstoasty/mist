@@ -5,7 +5,7 @@ from mist.transform.unicode import grapheme_width
 from mist.transform import ansi
 
 
-struct PaddingWriter(not Deinitable else "Call finish() to retrieve the final result and destroy the writer.", Movable):
+struct PaddingWriter(not Deinitable else "Call finish() to retrieve the final result and destroy the writer."):
     """A padding writer that pads content to the given printable cell width.
 
     #### Examples:

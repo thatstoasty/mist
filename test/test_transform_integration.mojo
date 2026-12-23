@@ -1,5 +1,6 @@
 """Tests that exercise the transforms against real `Style` output and against
 each other, where ANSI handling is most likely to break."""
+from harness import run_suite
 from mist.profile import Profile
 from mist.transform.ansi import printable_rune_width
 from std import testing
@@ -155,4 +156,4 @@ def test_wrap_and_word_wrap_agree_on_newline_semantics() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

@@ -12,12 +12,10 @@ from mist.color.math import (
     interp_angle,
     lab_finv,
     linearize,
-    linearize_fast,
     sq,
 )
 from std import math
 from std.math import sqrt
-from std.utils.numerics import max_finite
 
 from mist.color.spaces import HSL, HSV, RGB, HPLuv, HSLuv, Lab, Luv, LuvLCh, hcl, xyY, xyz
 
@@ -440,7 +438,7 @@ def hex_to_ansi256(color: Color) -> UInt8:
     return UInt8(best)
 
 
-union Color(ImplicitlyCopyable, Writable):
+union Color(Equatable, ImplicitlyCopyable, Writable):
     """`Color` is may be a `NoColor`, `ANSIColor`, `ANSI256Color`, or `RGBColor`."""
 
     case ascii()
@@ -454,7 +452,16 @@ union Color(ImplicitlyCopyable, Writable):
         Args:
             writer: The writer to write to.
         """
-        writer.write(self.to_hex_str())
+        # write hex code in 0x format so it can be parsed back into UInt32
+        match self:
+            case .ascii():
+                return
+            case .ansi(value):
+                writer.write(value)
+            case .ansi256(value):
+                writer.write(value)
+            case .rgb(value):
+                writer.write("0x", hex_to_string(value, min_width=RGB_HEX_DIGITS))
 
     def sequence[is_background: Bool](self) -> String:
         """Sequence returns the ANSI Sequence for the color.

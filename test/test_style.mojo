@@ -1,3 +1,4 @@
+from harness import run_suite
 from mist.profile import Profile
 from mist.style import SGR
 from std import testing
@@ -45,4 +46,4 @@ def test_bold_faint() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())
