@@ -42,7 +42,7 @@ jobs:
           cache: true
 
       - name: Run tests
-        run:
+        run: |
           pixi run tests
           pixi run examples
           pixi run benchmarks
