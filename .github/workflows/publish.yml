@@ -1,3 +1,5 @@
+name: Publish to mojo-forge
+
 on:
   push:
     tags: ["v*"]

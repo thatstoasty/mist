@@ -33,6 +33,7 @@ format = [{ task = "mojo_format" }, { task = "sort_imports" }]
 [package]
 name = { workspace = true }
 version = { workspace = true }
+publish = true
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = ">=0.2.10.20261221,<0.3" }
