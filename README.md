@@ -40,7 +40,7 @@ There's two ways to build `mist` from source: directly from the Git repository o
 Run the following commands in your terminal:
 
 ```bash
-pixi add mist --git "https://github.com/thatstoasty/mist.git" --tag "v0.4.4" && pixi install
+pixi add mist --git "https://github.com/thatstoasty/mist.git" --tag "v0.4.5" && pixi install
 ```
 
 #### Building from source: Local
