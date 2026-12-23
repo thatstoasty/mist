@@ -1,13 +1,7 @@
 from std import testing
-from mist.color import (
-    Color,
-    ansi256_to_ansi,
-    hex_to_ansi256,
-    hex_to_rgb,
-    hex_to_string,
-    rgb_to_hex,
-)
 from std.testing import TestSuite
+
+from mist.color import Color, ansi256_to_ansi, hex_to_ansi256, hex_to_rgb, hex_to_string, rgb_to_hex
 
 
 def test_color_sequence() raises:

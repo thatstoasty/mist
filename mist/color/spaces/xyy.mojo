@@ -1,6 +1,5 @@
 """CIE xyY color space."""
 from mist.color.math import in_range
-
 from mist.color.spaces.xyz import xyz
 
 

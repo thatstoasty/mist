@@ -1,12 +1,12 @@
 """Tests that exercise the transforms against real `Style` output and against
 each other, where ANSI handling is most likely to break."""
+from mist.profile import Profile
+from mist.transform.ansi import printable_rune_width
 from std import testing
 from std.testing import TestSuite
 
 import mist
-from mist.profile import Profile
-from mist.transform.ansi import printable_rune_width
-from mist import truncate, indent, padding, margin, wrap, word_wrap, dedent
+from mist import dedent, indent, margin, padding, truncate, word_wrap, wrap
 
 
 def _styled() -> String:

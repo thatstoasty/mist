@@ -1,7 +1,6 @@
+from mist.transform.unicode import char_width, grapheme_width, string_width
 from std import testing
 from std.testing import TestSuite
-
-from mist.transform.unicode import char_width, grapheme_width, string_width
 
 
 def test_char_width() raises:

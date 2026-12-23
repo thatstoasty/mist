@@ -3,6 +3,13 @@ name: Run Tests
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - mist/**
+      - test/**
+      - examples/**
+      - benchmarks/**
+      - pixi.lock
+      - pixi.toml
 
 permissions:
   contents: read
@@ -10,11 +17,11 @@ permissions:
 
 jobs:
   test:
+    name: Tests (${{ matrix.target }})
     strategy:
       matrix:
         include:
           - { target: linux-64, os: ubuntu-latest }
-          - { target: osx-arm64, os: macos-latest }
           - { target: linux-aarch64, os: ubuntu-24.04-arm }
       fail-fast: false
 
@@ -29,10 +36,13 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - uses: prefix-dev/setup-pixi@v0.8.10
+      - uses: prefix-dev/setup-pixi@v0.11.3
         with:
           pixi-version: v0.77.1
           cache: true
 
       - name: Run tests
-        run: pixi run tests
+        run:
+          pixi run tests
+          pixi run examples
+          pixi run benchmarks

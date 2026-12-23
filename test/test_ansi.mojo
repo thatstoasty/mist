@@ -1,5 +1,5 @@
-from std import testing
 from mist.transform.ansi import SequenceScanner, Writer, is_terminator, printable_rune_width
+from std import testing
 from std.testing import TestSuite
 
 

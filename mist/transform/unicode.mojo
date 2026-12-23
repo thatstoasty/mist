@@ -1,8 +1,7 @@
 """Unicode codepoint and string display-width calculations."""
-from std.sys.info import simd_width_of
-
 from mist._utils import lut
 from mist.transform._table import AMBIGUOUS, COMBINING, DOUBLE_WIDTH, EMOJI, NARROW, NON_PRINT, Interval
+from std.sys.info import simd_width_of
 
 
 comptime VARIATION_SELECTOR_TEXT = UInt32(0xFE0E)

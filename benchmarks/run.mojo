@@ -1,11 +1,38 @@
-from std import pathlib, time, benchmark
+from functions.bench_style import (
+    bench_render_ansi,
+    bench_render_ansi256,
+    bench_render_ansi256_profile_color,
+    bench_render_ansi_profile_color,
+    bench_render_as_color,
+    bench_render_ascii,
+    bench_render_ascii_profile_color,
+    bench_render_many_ansi,
+    bench_render_many_ansi256,
+    bench_render_many_ansi256_profile_color,
+    bench_render_many_ansi_profile_color,
+    bench_render_many_ascii,
+    bench_render_many_ascii_profile_color,
+    bench_render_many_true_color,
+    bench_render_many_true_color_profile_color,
+    bench_render_true_color,
+    bench_render_true_color_profile_color,
+    bench_render_with_background_color,
+)
+from functions.bench_transform import (
+    bench_dedent,
+    bench_indent,
+    bench_margin,
+    bench_padding,
+    bench_truncate,
+    bench_word_wrap,
+    bench_wrap,
+)
+from std import benchmark, pathlib, time
 from std.benchmark import Bench, BenchConfig, Bencher, BenchId, BenchMetric, ThroughputMeasure
+from std.pathlib import Path
 from std.python import Python, PythonObject
 from std.sys import argv
-from std.pathlib import Path
 
-from functions.bench_style import bench_render_many_ascii, bench_render_many_ascii_profile_color, bench_render_many_ansi, bench_render_many_ansi_profile_color, bench_render_many_ansi256, bench_render_many_ansi256_profile_color, bench_render_many_true_color, bench_render_many_true_color_profile_color, bench_render_as_color, bench_render_with_background_color, bench_render_true_color, bench_render_true_color_profile_color, bench_render_ansi, bench_render_ansi_profile_color, bench_render_ansi256, bench_render_ansi256_profile_color, bench_render_ascii, bench_render_ascii_profile_color
-from functions.bench_transform import bench_indent, bench_dedent, bench_margin, bench_padding, bench_truncate, bench_word_wrap, bench_wrap
 
 comptime BenchResults = Dict[String, Float64]
 

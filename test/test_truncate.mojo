@@ -1,8 +1,8 @@
+from mist.transform.truncater import TruncateWriter
 from std import testing
 from std.testing import TestSuite
 
 from mist import truncate
-from mist.transform.truncater import TruncateWriter
 
 
 def test_truncate() raises:

@@ -1,9 +1,9 @@
-from std import testing
 from mist.profile import Profile
+from mist.style import SGR
+from std import testing
 from std.testing import TestSuite
 
 import mist
-from mist.style import SGR
 
 
 def test_bold() raises:

@@ -1,8 +1,8 @@
+from mist.transform.padder import PaddingWriter
 from std import testing
 from std.testing import TestSuite
 
 from mist import padding
-from mist.transform.padder import PaddingWriter
 
 
 def test_padding() raises:

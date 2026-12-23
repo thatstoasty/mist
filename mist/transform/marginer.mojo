@@ -1,8 +1,9 @@
 """A writer that applies both indentation and padding as a margin."""
-from mist.transform import ansi
 from mist.transform.indenter import IndentWriter
 from mist.transform.padder import PaddingWriter
 from mist.transform.unicode import string_width
+
+from mist.transform import ansi
 
 
 struct MarginWriter(not Deinitable else "Call finish() to retrieve the final result and destroy the writer.", Movable):

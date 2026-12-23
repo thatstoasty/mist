@@ -1,8 +1,8 @@
 """CIE L*u*v* color space."""
-from std import math
 from mist.color.math import D65, in_range, sq, xyz_to_uv
-from mist.color.spaces.xyz import xyz
 from mist.color.spaces.luvlch import LuvLCh
+from mist.color.spaces.xyz import xyz
+from std import math
 
 
 struct Luv(Equatable, ImplicitlyCopyable, Writable):

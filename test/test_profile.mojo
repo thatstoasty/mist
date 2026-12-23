@@ -1,11 +1,9 @@
-from std import os
-
-from std import testing
-from mist.color import Color
 from mist.profile import Profile, get_color_profile
+from std import os, testing
 from std.testing import TestSuite
 
 import mist
+from mist.color import Color
 
 
 comptime TRUE_COLOR_STYLE = mist.Style(Profile.true_color)

@@ -1,8 +1,8 @@
+from mist.transform.marginer import MarginWriter
 from std import testing
 from std.testing import TestSuite
 
 from mist import margin
-from mist.transform.marginer import MarginWriter
 
 
 def test_margin() raises:

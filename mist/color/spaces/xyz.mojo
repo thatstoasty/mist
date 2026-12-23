@@ -1,10 +1,10 @@
 """CIE XYZ color space."""
-from std import math
-from mist.color.spaces.rgb import RGB
-from mist.color.spaces.xyy import xyY
+from mist.color.math import D65, in_range, lab_f, xyz_to_uv
 from mist.color.spaces.lab import Lab
 from mist.color.spaces.luv import Luv
-from mist.color.math import D65, in_range, lab_f, xyz_to_uv
+from mist.color.spaces.rgb import RGB
+from mist.color.spaces.xyy import xyY
+from std import math
 
 
 struct xyz(Equatable, ImplicitlyCopyable, Writable):

@@ -1,6 +1,7 @@
 """A writer that truncates written content at a given printable cell width."""
-from mist.transform import ansi
 from mist.transform.unicode import grapheme_width
+
+from mist.transform import ansi
 
 
 @fieldwise_init

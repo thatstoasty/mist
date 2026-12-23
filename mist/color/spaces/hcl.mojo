@@ -1,8 +1,7 @@
 """HCL color space, the cylindrical form of CIE L*a*b*."""
 from mist.color.math import in_range
-
-from std import math
 from mist.color.spaces.lab import Lab
+from std import math
 
 
 struct hcl(Equatable, ImplicitlyCopyable, Writable):
