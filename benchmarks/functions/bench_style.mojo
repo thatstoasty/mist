@@ -1,8 +1,9 @@
+from mist.style.color import ANSI256Color, ANSIColor, RGBColor
 from std.benchmark import Bencher
 
 import mist
-from mist.style.color import ANSI256Color, ANSIColor, RGBColor
 from mist import Profile
+
 
 # def bench_render_big_file():
 #     var content: String = ""

@@ -1,11 +1,12 @@
+from harness import run_suite
+from mist._ansi_colors import ANSI256_LAB, ANSI_HEX_CODES
+from mist._utils import lut
+from mist.profile import Profile
 from std import testing
 from std.testing import TestSuite
 
 from mist.color import Color, Lab, ansi256_to_ansi, hex_to_ansi256
-from mist._ansi_colors import ANSI256_LAB, ANSI_HEX_CODES
-from mist._utils import lut
 from mist.color.color import _ciede2000
-from mist.profile import Profile
 
 
 def _assert_close(got: Float64, expected: Float64, tolerance: Float64 = 1e-3) raises:
@@ -226,4 +227,4 @@ def test_pale_tints_degrade_to_white() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

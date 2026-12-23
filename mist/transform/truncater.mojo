@@ -1,10 +1,11 @@
 """A writer that truncates written content at a given printable cell width."""
-from mist.transform import ansi
 from mist.transform.unicode import grapheme_width
+
+from mist.transform import ansi
 
 
 @fieldwise_init
-struct TruncateWriter(Movable, Writable):
+struct TruncateWriter(Writable):
     """A truncating writer that truncates content at the given printable cell width.
 
     #### Examples:

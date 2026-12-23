@@ -1,11 +1,10 @@
-from std import os
-
+from harness import run_suite
+from mist.profile import Profile
 from std import testing
-from mist.color import Color
-from mist.profile import Profile, get_color_profile
 from std.testing import TestSuite
 
 import mist
+from mist.color import Color
 
 
 comptime TRUE_COLOR_STYLE = mist.Style(Profile.true_color)
@@ -169,4 +168,4 @@ def test_ansi_profile_color_conversions() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

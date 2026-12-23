@@ -1,8 +1,9 @@
+from harness import run_suite
+from mist.transform.truncater import TruncateWriter
 from std import testing
 from std.testing import TestSuite
 
 from mist import truncate
-from mist.transform.truncater import TruncateWriter
 
 
 def test_truncate() raises:
@@ -170,4 +171,4 @@ def test_repeated_writes_share_one_budget() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

@@ -1,3 +1,4 @@
+from harness import run_suite
 from std import testing
 from std.testing import TestSuite
 
@@ -124,4 +125,4 @@ def test_keep_newlines_false_drops_crlf() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

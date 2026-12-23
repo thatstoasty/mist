@@ -1,7 +1,7 @@
+from harness import run_suite
+from mist.transform.unicode import char_width, grapheme_width, string_width
 from std import testing
 from std.testing import TestSuite
-
-from mist.transform.unicode import char_width, grapheme_width, string_width
 
 
 def test_char_width() raises:
@@ -71,4 +71,4 @@ def test_string_width_mixed() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

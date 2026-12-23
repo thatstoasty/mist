@@ -1,7 +1,8 @@
 """A writer that wraps written content on word boundaries."""
-from mist.transform import ansi
 from mist.transform.ansi import CARRIAGE_RETURN_CODEPOINT, LF_CODEPOINT, SPACE, SPACE_CODEPOINT, _is_plain_ascii
 from mist.transform.unicode import grapheme_width
+
+from mist.transform import ansi
 
 
 comptime DEFAULT_NEWLINE = "\n"

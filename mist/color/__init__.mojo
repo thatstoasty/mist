@@ -10,4 +10,5 @@ from mist.color.spaces.luvlch import LuvLCh
 from mist.color.spaces.rgb import RGB
 from mist.color.spaces.xyy import xyY
 from mist.color.spaces.xyz import xyz
+
 from mist.color.color import Color, ansi256_to_ansi, hex_to_ansi256, hex_to_rgb, hex_to_string, rgb_to_hex

@@ -1,8 +1,9 @@
+from harness import run_suite
+from mist.transform.marginer import MarginWriter
 from std import testing
 from std.testing import TestSuite
 
 from mist import margin
-from mist.transform.marginer import MarginWriter
 
 
 def test_margin() raises:
@@ -72,4 +73,4 @@ def test_repeated_writes_do_not_reprocess_earlier_content() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

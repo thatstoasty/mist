@@ -1,7 +1,13 @@
 [workspace]
+name = "mist"
+version = "0.4.4"
 description = "Mist lets you safely use advanced styling options on the terminal."
 authors = ["Mikhail Tavarez <miktavarez@gmail.com>"]
-channels = ["conda-forge", "https://conda.modular.com/max"]
+channels = [
+    "https://conda.modular.com/max",
+    "https://forge.mojolang.org",
+    "conda-forge"
+]
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
 license = "MIT"
 license-file = "LICENSE"
@@ -11,27 +17,26 @@ repository = "https://github.com/thatstoasty/mist"
 preview = ["pixi-build"]
 
 [tasks]
-tests = "sh -c 'find test -name \"test_*.mojo\" -exec mojo -D ASSERT=all -I . {} \\;'"
+tests = "mkdir -p build && mojo build -I test scripts/run_tests.mojo -o build/run_tests && ./build/run_tests"
 benchmarks = "mojo -D ASSERT=all -I . benchmarks/run.mojo --print-relative"
-examples = "sh -c 'find examples -name \"*.mojo\" -exec mojo -D ASSERT=all -I . {} \\;'"
-test_readme_examples = "python3 utils/test_readme_examples.py"
+examples = "sh -c 'status=0; for f in $(find examples -name \"*.mojo\"); do echo \"== $f\"; mojo -D ASSERT=all -I . \"$f\" || status=1; done; exit $status'"
+test_readme_examples = "sh -c 'mkdir -p build && mojo build scripts/test_readme_examples.mojo -o build/test_readme_examples && ./build/test_readme_examples'"
 
 # Linting and Formatting
+[feature.lint.tasks]
 lint_docs = "mojo doc --Werror --diagnose-missing-doc-strings -o /dev/null ./mist"
+check_imports = "python3 scripts/check_unused_imports.py"
 mojo_format = "mojo format mist --line-length 120"
-format = [{ task = "mojo_format" }]
-
-# Build and publish
-build = { cmd = "pixi build -o ." }
-publish = { cmd = "find . -name 'mist-*.conda' | xargs pixi upload https://prefix.dev/api/v1/upload/mojo-community" }
-build_and_publish = [{ task = "build" }, { task = "publish" }]
+sort_imports = "isort **/*.mojo -m 3 --line-length 120 --lines-after-imports 2 --trailing-comma"
+format = [{ task = "mojo_format" }, { task = "sort_imports" }]
 
 [package]
-name = "mist"
-version = "0.4.3"
+name = { workspace = true }
+version = { workspace = true }
+publish = true
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = ">=0.2.10,<0.3" }
+backend = { name = "pixi-build-mojo", version = ">=0.2.10.20261221,<0.3" }
 
 [dependencies]
 mojo = ">=1.3.0,<1.4.0"
@@ -44,3 +49,10 @@ mojo-compiler = ">=1.3.0,<1.4.0"
 
 [package.run-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
+
+[feature.lint.dependencies]
+isort = ">=8.0.1,<9"
+
+[environments]
+default = { solve-group = "default" }
+lint = { features = ["lint"], solve-group = "default" }

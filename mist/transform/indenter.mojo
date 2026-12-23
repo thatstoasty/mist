@@ -1,10 +1,11 @@
 """A writer that indents written content by a fixed number of spaces."""
-from mist.transform import ansi
 from mist.transform.ansi import LF_CODEPOINT, SPACE, _is_plain_ascii
+
+from mist.transform import ansi
 
 
 @fieldwise_init
-struct IndentWriter(Movable, Writable):
+struct IndentWriter(Writable):
     """A writer that indents content by a given number of spaces.
 
     #### Examples:

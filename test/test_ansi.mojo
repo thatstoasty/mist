@@ -1,5 +1,6 @@
-from std import testing
+from harness import run_suite
 from mist.transform.ansi import SequenceScanner, Writer, is_terminator, printable_rune_width
+from std import testing
 from std.testing import TestSuite
 
 
@@ -304,4 +305,4 @@ def test_restore_ansi_replays_accumulated_style() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

@@ -6,11 +6,11 @@ it agrees with the general path on every input it accepts, so these tests run
 both paths over a corpus and assert they match, rather than restating expected
 widths that would drift from the implementation.
 """
-from std import testing
-from std.testing import TestSuite
-
+from harness import run_suite
 from mist.transform.ansi import _ascii_scanned_width, _printable_rune_width_scanned, printable_rune_width
 from mist.transform.unicode import _ascii_cell_width, _string_width_graphemes, string_width
+from std import testing
+from std.testing import TestSuite
 
 
 def _assert_paths_agree(text: String) raises:
@@ -174,4 +174,4 @@ def test_shortcut_counts_printable_cells() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

@@ -1,6 +1,7 @@
 """The `Style` type for composing ANSI text styles and colors."""
-from mist.color import Color
 from mist.profile import Profile
+
+from mist.color import Color
 
 
 # Text formatting sequences

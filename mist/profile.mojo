@@ -1,8 +1,8 @@
 """Detects and represents the terminal's supported color profile."""
-from std.os import abort, getenv
-from std.sys.defines import get_defined_string
-from std.ffi import _get_global, external_call
+from std.ffi import _get_global
 from std.memory.alloc import unsafe_alloc
+from std.os import getenv
+from std.sys.defines import get_defined_string
 
 from mist.color import Color, ansi256_to_ansi, hex_to_ansi256
 

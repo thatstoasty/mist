@@ -10,15 +10,16 @@ restating expected output that would drift from the implementation.
 and pairing it wrongly reorders inserted padding, indentation, or line breaks
 around the two halves of the break.
 """
-from std import testing
-from std.testing import TestSuite
-
-from mist.transform import indent, padding, truncate, word_wrap, wrap
+from harness import run_suite
 from mist.transform.ansi import printable_rune_width
 from mist.transform.indenter import IndentWriter
 from mist.transform.padder import PaddingWriter
 from mist.transform.word_wrapper import WordWrapWriter
 from mist.transform.wrapper import WrapWriter
+from std import testing
+from std.testing import TestSuite
+
+from mist.transform import indent, padding, truncate, word_wrap, wrap
 
 
 def _ascii_corpus() -> List[String]:
@@ -235,4 +236,4 @@ def test_straddling_clusters_survive_classification() raises:
 
 
 def main() raises:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

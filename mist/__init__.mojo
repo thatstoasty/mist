@@ -1,5 +1,4 @@
 """Terminal styling and utilities for Mojo."""
-from mist.color import Color
 from mist.profile import Profile
 from mist.renderers import (
     blue,
@@ -25,6 +24,7 @@ from mist.renderers import (
     yellow,
     yellow_background,
 )
-
 from mist.style import Style
+
+from mist.color import Color
 from mist.transform import dedent, indent, margin, padding, truncate, word_wrap, wrap

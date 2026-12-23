@@ -1,6 +1,7 @@
 """Removes common leading indentation from multi-line text."""
-from mist.transform import ansi
 from mist.transform.ansi import LF_CODEPOINT, SPACE_CODEPOINT, TAB_CODEPOINT, _is_plain_ascii
+
+from mist.transform import ansi
 
 
 def _calculate_minimum_indentation[origin: ImmOrigin, //](text: StringSpan[origin]) -> UInt:
